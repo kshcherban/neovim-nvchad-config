@@ -1,3 +1,5 @@
+-- ABOUTME: Registers local Neovim plugins with lazy.nvim.
+-- ABOUTME: Applies local overrides to NvChad plugin defaults.
 local overrides = require "configs.overrides"
 
 ---@type NvPluginSpec[]
@@ -21,6 +23,9 @@ local plugins = {
 
   {
     "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    lazy = false,
+    build = ":TSUpdate | TSInstallAll",
     opts = overrides.treesitter,
   },
 
@@ -107,13 +112,8 @@ local plugins = {
   -- }
 
   {
-    "hrsh7th/nvim-cmp",
-    dependencies = {
-      "hrsh7th/cmp-nvim-lsp",
-      "L3MON4D3/LuaSnip",
-      "saadparwaiz1/cmp_luasnip",
-    },
-    opts = overrides.cmp,
+    "saghen/blink.cmp",
+    opts = overrides.blink,
   },
 
   -- Show git blame info on line hover
@@ -122,57 +122,6 @@ local plugins = {
     -- load the plugin at startup
     event = "VeryLazy",
   },
-
-  -- Github copilot replacement
-  -- {
-  --   "milanglacier/minuet-ai.nvim",
-  --   dependencies = {
-  --     "nvim-lua/plenary.nvim",
-  --   },
-  --   event = "BufReadPre",
-  --   config = function()
-  --     require("minuet").setup {
-  --       virtualtext = {
-  --         keymap = {
-  --           accept_line = "<M-l>",
-  --           accept = "<M-z>",
-  --         },
-  --         auto_trigger_ft = {
-  --           "tf",
-  --           "terraform",
-  --           "python",
-  --           "groovy",
-  --           "java",
-  --           "shell",
-  --           "sh",
-  --           "ts",
-  --           "js",
-  --           "jenkinsfile",
-  --           "golang",
-  --           "go",
-  --         },
-  --       },
-  --       provider = "gemini",
-  --       provider_options = {
-  --         gemini = {
-  --           model = "gemini-2.5-flash",
-  --           stream = true,
-  --           optional = {
-  --             generationConfig = {
-  --               maxOutputTokens = 256,
-  --               thinkingConfig = { thinkingBudget = 0 },
-  --             },
-  --           },
-  --         },
-  --         claude = {
-  --           model = "claude-sonnet-4-5-20250929",
-  --           stream = true,
-  --           end_point = "https://delorean.auto1.team/proxy-api/anthropic",
-  --         },
-  --       },
-  --     }
-  --   end,
-  -- },
 }
 
 return plugins

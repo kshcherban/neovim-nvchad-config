@@ -84,19 +84,11 @@ M.copilot = {
   },
 }
 
-local cmp = require "cmp"
-
-M.cmp = {
+M.blink = {
   completion = {
-    completeopt = "menu,menuone,noinsert,noselect",
-  },
-  snippet = {
-    expand = function(args)
-      require("luasnip").lsp_expand(args.body)
-    end,
-  },
-  mapping = cmp.mapping.preset.insert {
-    ["<CR>"] = cmp.mapping.confirm { select = false },
+    list = {
+      selection = { preselect = false, auto_insert = false },
+    },
   },
 }
 
